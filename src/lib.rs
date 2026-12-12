@@ -1,5 +1,5 @@
 //! `body-mcp-bridge`: adapts an MCP `2026-07-28` (`2025-11-25` fallback) server into a
-//! virtual `mcp:<server_id>` Waist-2 place (`monoagens.body.v1`).
+//! virtual `mcp:<server_id>` Waist-2 place (`monoharness.body.v1`).
 
 #![forbid(unsafe_code)]
 
@@ -9,8 +9,8 @@ use std::collections::HashMap;
 use std::thread;
 use std::time::Duration;
 
-use monoagens_body_kit::{capability_schema_hash, make_refused_receipt, make_terminal_receipt};
-use monoagens_body_sdk::{
+use monoharness_body_kit::{capability_schema_hash, make_refused_receipt, make_terminal_receipt};
+use monoharness_body_sdk::{
     ActionCancelParams, ActionCancelResult, ActionExecuteParams, ActionExecuteResult, ActionId,
     ApprovalResolveParams, ApprovalResolveResult, Audience, BodyDiscoverParams, BodyDiscoverResult,
     BodyHandler, BodyHeartbeatParams, BodyId, BodyStatus, CURRENT_PROTOCOL_VERSION,

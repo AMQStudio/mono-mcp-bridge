@@ -1,8 +1,8 @@
 use body_mcp_bridge::{
     LoopbackMcpTransport, McpBridgeBody, McpBridgeConfig, McpProtocolVersion, StdioMcpTransport,
 };
-use monoagens_body_kit::PersistentBodyRuntime;
-use monoagens_body_sdk::{
+use monoharness_body_kit::PersistentBodyRuntime;
+use monoharness_body_sdk::{
     ActionExecuteParams, ActionExecuteResult, ActionId, ActorId, ApprovalResolveParams,
     ApprovalResolveResult, Audience, BodyDiscoverParams, BodyHandler, BodyStatus, CapabilityId,
     HAct, OpaquePayload, PlaceId, ReceiptOutcome, RpcId, StateQueryParams, StateQueryResult,

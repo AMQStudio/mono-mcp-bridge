@@ -6,8 +6,8 @@ use std::env;
 use std::io;
 
 use body_mcp_bridge::{LoopbackMcpTransport, McpBridgeBody, McpBridgeConfig, StdioMcpTransport};
-use monoagens_body_kit::{PersistentBodyRuntime, load_state_dir_from_env};
-use monoagens_body_sdk::BodyHandler;
+use monoharness_body_kit::{PersistentBodyRuntime, load_state_dir_from_env};
+use monoharness_body_sdk::BodyHandler;
 
 fn run_loop(mut runtime: PersistentBodyRuntime, handler: &mut dyn BodyHandler) {
     let stdin = io::stdin();
@@ -21,9 +21,9 @@ fn run_loop(mut runtime: PersistentBodyRuntime, handler: &mut dyn BodyHandler) {
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
     let mut server_id =
-        env::var("MONOAGENS_MCP_SERVER_ID").unwrap_or_else(|_| "default".to_owned());
-    let mut mcp_cmd = env::var("MONOAGENS_MCP_CMD").ok().filter(|s| !s.is_empty());
-    let mut mcp_args: Vec<String> = env::var("MONOAGENS_MCP_ARGS")
+        env::var("MONOHARNESS_MCP_SERVER_ID").unwrap_or_else(|_| "default".to_owned());
+    let mut mcp_cmd = env::var("MONOHARNESS_MCP_CMD").ok().filter(|s| !s.is_empty());
+    let mut mcp_args: Vec<String> = env::var("MONOHARNESS_MCP_ARGS")
         .ok()
         .map(|raw| raw.split_whitespace().map(ToOwned::to_owned).collect())
         .unwrap_or_default();

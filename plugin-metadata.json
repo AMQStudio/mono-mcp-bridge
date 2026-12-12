@@ -8,7 +8,7 @@
       "display_name": "MCP Bridge",
       "summary": "Connect the agent to extra tools you already run on this machine.",
       "description": "Bridges local tool servers into the agent so their capabilities appear alongside the built-in ones, each still governed by the usual permissions.",
-      "setup_guidance": "Set MONOAGENS_MCP_CMD (and args) to the tool server command you want to expose, or leave it unset to use the built-in loopback double for testing.",
+      "setup_guidance": "Set MONOHARNESS_MCP_CMD (and args) to the tool server command you want to expose, or leave it unset to use the built-in loopback double for testing.",
       "permissions": "Only tool servers you explicitly configure are connected. Their actions remain subject to the same approval and permission rules as built-in capabilities.",
       "labels": {}
     },
@@ -16,14 +16,14 @@
       "display_name": "MCP Bridge",
       "summary": "Hubungkan agen ke alat tambahan yang sudah Anda jalankan di mesin ini.",
       "description": "Menghubungkan server alat lokal ke dalam agen sehingga kemampuannya muncul bersama kemampuan bawaan, tetap diatur oleh izin yang biasa berlaku.",
-      "setup_guidance": "Atur MONOAGENS_MCP_CMD (dan argumennya) ke perintah server alat yang ingin Anda tampilkan, atau biarkan kosong untuk menggunakan loopback bawaan untuk pengujian.",
+      "setup_guidance": "Atur MONOHARNESS_MCP_CMD (dan argumennya) ke perintah server alat yang ingin Anda tampilkan, atau biarkan kosong untuk menggunakan loopback bawaan untuk pengujian.",
       "permissions": "Hanya server alat yang Anda konfigurasikan secara eksplisit yang dihubungkan. Tindakannya tetap tunduk pada aturan persetujuan dan izin yang sama seperti kemampuan bawaan.",
       "labels": {}
     }
   },
   "technical": {
     "binary": "body-mcp-bridge",
-    "waist2": "monoagens.body.v1",
+    "waist2": "monoharness.body.v1",
     "protocol_version": "1.0",
     "capabilities": []
   }
