@@ -1,8 +1,102 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "mcp-bridge",
   "canonical_name": "MCP Bridge",
   "fallback": ["requested", "en", "canonical_name"],
+  "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 3v4\"/><path d=\"M14 3v4\"/><path d=\"M7 7h10v4a5 5 0 0 1-10 0V7z\"/><path d=\"M12 16v5\"/><path d=\"M8 21h8\"/></svg>",
+  "assistant_scope": "all_assistants",
+  "config_schema": [
+    {
+      "key": "MONOHARNESS_MCP_SERVER_ID",
+      "type": "string",
+      "label": {
+        "en": "MCP Server ID",
+        "id": "ID Server MCP"
+      },
+      "description": {
+        "en": "Identifier used for the virtual Waist-2 place mcp:<server_id>.",
+        "id": "Pengenal yang digunakan untuk tempat virtual Waist-2 mcp:<server_id>."
+      },
+      "default": "default",
+      "required": false,
+      "secret": false
+    },
+    {
+      "key": "MONOHARNESS_MCP_CMD",
+      "type": "string",
+      "label": {
+        "en": "MCP Server Command",
+        "id": "Perintah Server MCP"
+      },
+      "description": {
+        "en": "Executable command for the stdio MCP server (leave empty for offline loopback double).",
+        "id": "Perintah eksekusi untuk server MCP stdio (kosongkan untuk loopback pengujian)."
+      },
+      "default": "",
+      "required": false,
+      "secret": false
+    },
+    {
+      "key": "MONOHARNESS_MCP_ARGS",
+      "type": "string_list",
+      "label": {
+        "en": "MCP Server Arguments",
+        "id": "Argumen Server MCP"
+      },
+      "description": {
+        "en": "Command-line arguments passed to the MCP server executable.",
+        "id": "Argumen baris perintah yang diteruskan ke executable server MCP."
+      },
+      "default": [],
+      "required": false,
+      "secret": false
+    },
+    {
+      "key": "legacy_2025",
+      "type": "boolean",
+      "label": {
+        "en": "Legacy MCP 2025-11-25 Fallback",
+        "id": "Mode Cadangan MCP 2025-11-25"
+      },
+      "description": {
+        "en": "Use the legacy MCP 2025-11-25 protocol version for loopback compatibility.",
+        "id": "Gunakan versi protokol MCP 2025-11-25 lama untuk kompatibilitas loopback."
+      },
+      "default": false,
+      "required": false,
+      "secret": false
+    },
+    {
+      "key": "max_poll_attempts",
+      "type": "number",
+      "label": {
+        "en": "Max Task Poll Attempts",
+        "id": "Percobaan Polling Tugas Maksimum"
+      },
+      "description": {
+        "en": "Maximum poll iterations when waiting for asynchronous MCP tool tasks.",
+        "id": "Jumlah iterasi polling maksimum saat menunggu tugas alat MCP asinkron."
+      },
+      "default": 20,
+      "required": false,
+      "secret": false
+    },
+    {
+      "key": "poll_interval_cap_ms",
+      "type": "number",
+      "label": {
+        "en": "Poll Interval Cap (ms)",
+        "id": "Batas Interval Polling (ms)"
+      },
+      "description": {
+        "en": "Upper bound in milliseconds between MCP task status polls.",
+        "id": "Batas atas dalam milidetik di antara polling status tugas MCP."
+      },
+      "default": 50,
+      "required": false,
+      "secret": false
+    }
+  ],
   "locales": {
     "en": {
       "display_name": "MCP Bridge",
